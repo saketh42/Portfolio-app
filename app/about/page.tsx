@@ -1,23 +1,9 @@
-import AboutMe from '@/components/about/about-me';
-import Journey from '@/components/about/journey';
-import Certifications from '@/components/about/certifications';
-import PageTransition from '@/components/animations/page-transition';
-import EducationAndExperience from '@/components/about/Education and Experience';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+
+export const metadata: Metadata = { title: 'About' };
 
 export default function About() {
-  return (
-    <PageTransition>
-      <div className="container mx-auto py-12 px-4 md:px-6">
-        <h1 className="text-4xl font-bold mb-8 bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-purple-700">
-          About Me
-        </h1>
-        <div className="grid gap-12">
-          <AboutMe />
-          <Journey />
-          <EducationAndExperience />
-          <Certifications />
-        </div>
-      </div>
-    </PageTransition>
-  );
+  return <><header className="page-intro"><span className="eyebrow">About / Saketh Pai</span><h1 className="page-title">A student who likes to build.</h1></header><div className="split content-section"><Image src="/Pic.jpg" alt="Saketh Pai" width={640} height={640} style={{ width: '100%', height: 'auto' }} /><div><h2>Background</h2><p>I’m studying Computer Science at Amrita Vishwa Vidyapeetham. My current interests are full-stack development and AI/ML, which I explore through hands-on projects.</p><p>HopeLens is one example: an educational prototype combining a web interface, API, and machine learning service.</p><h2>Beyond software</h2><p>I’m into photography, football, and gaming. I’ve also started contributing to open-source projects.</p><div className="actions"><Link className="button-link" href="/Main.pdf" download>Download résumé ↗</Link><Link className="button-link secondary" href="/contact">Contact me</Link></div></div></div><section className="content-section"><span className="eyebrow">Education</span><h2>Bachelor of Science in Computer Science</h2><p>Amrita Vishwa Vidyapeetham · 2022–present</p><h2>High School</h2><p>Chinmaya Vidyalaya · 2020–2022</p></section><section className="content-section"><span className="eyebrow">Certifications</span><h2>Career Essentials in Software Development</h2><p>LinkedIn and Microsoft · 2024 · <a href="https://www.linkedin.com/learning/certificates/15e65075ac6b83349b84591591efb5d8afa95580010e892773e3c073bea4b11e?trk=share_certificate" target="_blank" rel="noreferrer">View credential ↗</a></p><h2>AI Fundamentals certificate</h2><p>DataCamp · 2022 · <a href="https://www.datacamp.com/skill-verification/AIF0023082677649" target="_blank" rel="noreferrer">View credential ↗</a></p></section></>;
 }
