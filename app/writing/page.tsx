@@ -1,7 +1,8 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Writing' };
 
 export default function Writing() {
-  return <><header className="page-intro"><span className="eyebrow">/ &nbsp; WRITING</span><h1 className="page-title">Notes from the work.</h1><p className="body-copy">Ideas and lessons from building software, data and AI projects.</p></header><section className="writing-empty"><span className="eyebrow">01 / NOTES</span><div><h2>No public writing yet.</h2><p>I’ll share a note when there’s something useful to say.</p></div><aside><span className="eyebrow">A NOTE TO SELF</span><p>Write from what you’ve made, learned and tried.</p></aside></section></>;
+  return <><header className="page-intro"><span className="eyebrow">/ &nbsp; WRITING</span><h1 className="page-title">Research and writing.</h1><p className="body-copy">Papers and ideas from work in software, data and AI.</p></header><section className="writing-empty"><span className="eyebrow">01 / PAPER</span><div><h2><Link href="/writing/stanomalynet">STAnomalyNet</Link></h2><p>Spatio-temporal traffic anomaly detection with ConvLSTM.</p><p className="mono">IEEE IATMSI · 2026</p></div><aside><span className="eyebrow">RESEARCH</span><p>Learning normal traffic patterns to identify anomalous events in video.</p></aside></section></>;
 }
