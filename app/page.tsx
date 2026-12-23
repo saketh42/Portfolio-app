@@ -1,17 +1,11 @@
-import Hero from '@/components/home/hero';
-import FeaturedProjects from '@/components/home/featured-projects';
-import Journey from '@/components/about/journey';
-import Skills from '@/components/home/skills';
-import PageTransition from '@/components/animations/page-transition';
+import Link from 'next/link';
+import { getFeaturedProjects } from '@/lib/projects';
 
 export default function Home() {
-  return (
-    <PageTransition>
-      <div className="flex flex-col w-full">
-        <Hero />
-        <FeaturedProjects />
-        <Skills />
-      </div>
-    </PageTransition>
-  );
+  return <>
+    <section className="hero"><div><p className="eyebrow">Portfolio / Saketh Pai / 2025—26</p><h1>Software with <em>care</em> and curiosity.</h1><div className="actions"><Link className="button-link" href="/projects">Explore projects ↗</Link><Link className="button-link secondary" href="/contact">Get in touch</Link></div></div><div className="hero-copy"><p>Computer science student interested in full-stack development and AI/ML. I like turning considered ideas into useful software.</p><span className="meta">BASED IN THRISSUR, INDIA</span></div></section>
+    <section className="section"><div className="section-heading"><h2>Selected work</h2><Link className="arrow-link" href="/projects">ALL PROJECTS ↗</Link></div><div className="project-list">{getFeaturedProjects().map((project, index) => <article className="project-row" key={project.slug}><span className="project-index">0{index + 1}</span><div><h3>{project.title}</h3><p>{project.description}</p><div className="tags"><span className="tag">{project.status}</span>{project.technologies.slice(0, 4).map((tech) => <span className="tag" key={tech}>{tech}</span>)}</div></div><Link className="arrow-link" href={`/projects/${project.slug}`}>CASE STUDY ↗</Link></article>)}</div></section>
+    <section className="section split"><div><span className="eyebrow">01 / About</span><h2 className="page-title">Learning by making.</h2></div><div className="body-copy"><p>I’m a computer science student at Amrita Vishwa Vidyapeetham, exploring full-stack development and AI/ML through hands-on projects.</p><p>Outside of coding, I’m into photography, football, and gaming.</p><Link className="arrow-link" href="/about">MORE ABOUT ME ↗</Link></div></section>
+    <section className="section split"><div><span className="eyebrow">02 / Exploring</span><h2 className="page-title">Still in progress.</h2></div><div className="body-copy"><p>Experiments and works in progress live separately from finished case studies. There are no verified entries to publish here yet.</p><Link className="arrow-link" href="/experiments">EXPERIMENTS ↗</Link></div></section>
+  </>;
 }
